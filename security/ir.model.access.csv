@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_get_public_holidays_wizard_manager,get.public.holidays.wizard.manager,model_get_public_holidays_wizard,hr_holidays.group_hr_holidays_manager,1,1,1,1
+access_get_public_holidays_wizard_user,get.public.holidays.wizard.user,model_get_public_holidays_wizard,base.group_user,1,0,1,0

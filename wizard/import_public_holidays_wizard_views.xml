@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================
+         Import Public Holidays Wizard — Form View
+    ================================================================ -->
+    <record id="view_import_public_holidays_wizard_form" model="ir.ui.view">
+        <field name="name">get.public.holidays.wizard.form</field>
+        <field name="model">get.public.holidays.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import Public Holidays">
+                <sheet>
+
+                    <!-- Header title -->
+                    <div class="row mb-3">
+                        <div class="col-12">
+                            <h4 class="text-primary">
+                                <i class="fa fa-calendar me-2"/>
+                                Import Public Holidays from Calendarific
+                            </h4>
+                            <p class="text-muted mb-0">
+                                Select a country and year, then click <strong>Import</strong> to
+                                fetch and create all public holidays via the Calendarific API.
+                            </p>
+                        </div>
+                    </div>
+
+                    <group>
+                        <group string="Selection">
+                            <field
+                                name="country_id"
+                                options="{'no_create': True, 'no_open': True}"
+                                placeholder="Select a supported country…"
+                            />
+                            <field name="year" placeholder="e.g. 2025"/>
+                            <!-- Hidden computed fields used for logic -->
+                            <field name="supported_country_codes" invisible="1"/>
+                            <field name="replace_confirmed" invisible="1"/>
+                        </group>
+                        <group string="Status">
+                            <field
+                                name="existing_count"
+                                string="Existing Holidays (this year)"
+                                readonly="1"
+                            />
+                        </group>
+                    </group>
+
+                    <!-- ─── Info banner: same country, duplicates will be skipped ─── -->
+                    <div
+                        class="alert alert-info mt-2"
+                        role="alert"
+                        invisible="show_replace_warning or not warning_message or not existing_count"
+                    >
+                        <i class="fa fa-info-circle me-2"/>
+                        <field name="warning_message" readonly="1" nolabel="1"/>
+                    </div>
+
+                    <!-- ─── Warning banner: different country, replacement needed ─── -->
+                    <div
+                        class="alert alert-warning mt-2"
+                        role="alert"
+                        invisible="not show_replace_warning"
+                    >
+                        <p>
+                            <i class="fa fa-exclamation-triangle me-2"/>
+                            <field name="warning_message" readonly="1" nolabel="1"/>
+                        </p>
+                        <div class="mt-2">
+                            <field
+                                name="replace_confirmed"
+                                widget="boolean_toggle"
+                                nolabel="1"
+                            />
+                            <label for="replace_confirmed" class="ms-2 fw-bold text-danger">
+                                Yes, I confirm — delete the existing holidays and import the new ones
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- ─── API key missing hint ─── -->
+                    <div class="alert alert-secondary mt-2" role="alert">
+                        <i class="fa fa-key me-2"/>
+                        Make sure your Calendarific API key is set in
+                        <strong>Settings → Technical → Calendarific API Key</strong>.
+                        Don't have one?
+                        <a href="https://calendarific.com" target="_blank">
+                            Sign up free at calendarific.com
+                        </a>
+                        (500 calls/month at no cost).
+                    </div>
+
+                </sheet>
+
+                <footer>
+                    <button
+                        name="action_import"
+                        string="Import Holidays"
+                        type="object"
+                        class="btn-primary"
+                        icon="fa-download"
+                        invisible="not country_id or not year"
+                    />
+                    <button
+                        string="Cancel"
+                        class="btn-secondary"
+                        special="cancel"
+                    />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- ================================================================
+         Wizard Action
+    ================================================================ -->
+    <record id="action_import_public_holidays_wizard" model="ir.actions.act_window">
+        <field name="name">Import Public Holidays</field>
+        <field name="res_model">get.public.holidays.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="view_import_public_holidays_wizard_form"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================
+         Inject "Import Holidays" button into the Public Holidays list view
+    ================================================================ -->
+    <record id="view_resource_calendar_leaves_inherit_import" model="ir.ui.view">
+        <field name="name">resource.calendar.leaves.list.inherit.import</field>
+        <field name="model">resource.calendar.leaves</field>
+        <field name="inherit_id" ref="hr_holidays.resource_calendar_leaves_tree_inherit"/>
+        <field name="arch" type="xml">
+            <list position="inside">
+                <header>
+                    <button
+                        name="%(get_public_holidays.action_import_public_holidays_wizard)d"
+                        string="Import Holidays"
+                        type="action"
+                        class="btn-primary"
+                        icon="fa-cloud-download"
+                        display="always"
+                    />
+                </header>
+            </list>
+        </field>
+    </record>
+
+</odoo>
